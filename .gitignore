@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+venv/
+.env
+
+# Database
+app/database/rag.db
+
+# Vector store (generated data)
+app/vector_store/index.faiss
+app/vector_store/chunk_ids.json
+
+# Uploaded files
+app/uploads/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store

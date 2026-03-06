@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+python-multipart
+pymysql
+sqlalchemy
+faiss-cpu
+sentence-transformers
+pypdf
+python-docx
+pandas
+pillow
+pytesseract

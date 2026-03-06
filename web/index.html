@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arivex - RAG Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">📄 Arivex</div>
+        <div class="slogan">Intelligence Built Around Your Business and study</div>
+
+        <div class="upload-box" id="dropzone">
+            <span>⬆️</span>
+            <p>Drop file or <label for="fileInput" class="link">browse</label></p>
+            <input type="file" id="fileInput" accept=".pdf,.docx,.txt,.csv,.xlsx,.xls,.png,.jpg,.jpeg" hidden>
+            <small>PDF, DOCX, TXT, CSV, Excel, Images</small>
+        </div>
+
+        <div class="upload-status" id="uploadStatus" style="display:none;">
+            <div class="progress"><div class="bar" id="progressBar"></div></div>
+            <small id="progressMsg">Uploading...</small>
+        </div>
+
+        <div class="files-title">
+            <span>Documents</span>
+            <span class="badge" id="fileCount">0</span>
+        </div>
+        <div class="files" id="filesList">
+            <p class="empty" id="emptyState">No documents uploaded</p>
+        </div>
+    </aside>
+
+    <!-- Chat -->
+    <main class="main">
+        <header class="topbar">
+            <button class="menu-btn" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+            <h1>Arivex AI</h1>
+            <span class="status" id="statusBadge">● Ready</span>
+        </header>
+
+        <div class="messages" id="messages">
+            <div class="welcome">
+                <h2>Welcome to Arivex</h2>
+                <p>Upload your company details,store details or study materials and ask questions — I'll answer from your uploaded content.</p>
+            </div>
+        </div>
+
+        <div class="input-row">
+            <input type="text" id="queryInput" placeholder="Ask a question..." onkeydown="if(event.key==='Enter')ask()">
+            <button onclick="ask()" id="sendBtn">Send</button>
+        </div>
+    </main>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
